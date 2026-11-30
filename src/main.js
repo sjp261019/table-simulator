@@ -17,6 +17,7 @@ import { buildTrain } from './scene/train.js';
 import { buildScenery } from './scene/scenery.js';
 import { buildDims } from './scene/dimensions.js';
 import { createPanel } from './ui/panel.js';
+import { createAr } from './ui/ar.js';
 import { el } from './ui/controls.js';
 
 const $ = (id) => document.getElementById(id);
@@ -42,6 +43,7 @@ let saveTimer;
 const dirty = new Set();
 function changed(section) {
   dirty.add(section);
+  if (!['view', 'units'].includes(section)) ar.invalidate();
   panel?.sync();
   syncTransport();
   clearTimeout(saveTimer);
@@ -141,7 +143,6 @@ function syncTransport() {
   dimsBtn.setAttribute('aria-pressed', view.dims);
   lift.value = run.lift;
   lift.style.setProperty('--fill', `${run.lift * 100}%`);
-  $('overlay').style.opacity = view.refOpacity;
 }
 
 // ---- Actions ----
@@ -151,9 +152,18 @@ const download = (blob, name) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
 const replaceState = (next) => { store.state = next; changed('all'); };
-panel = createPanel($('panel'), store, {
+const ar = createAr({
   toast,
-  overlay(a) { $('overlay').hidden = !a; if (a) $('overlay').src = a.url; else $('overlay').removeAttribute('src'); },
+  async build() {
+    if (!stage) throw new Error('no WebGL');
+    const { buildUsdz } = await import('./scene/ar.js'); // only loaded when wanted
+    if (dirty.size) rebuild();
+    return buildUsdz({ root: stage.root, groups, train, path, config: store.state, distance });
+  },
+});
+if (ar.supported) $('views').prepend(el('button', { type: 'button', class: 'go', onclick: ar.view }, 'AR'));
+panel = createPanel($('panel'), store, {
+  toast, ar,
   async save() {
     download(new Blob([JSON.stringify({ app: 'table-simulator', version: 1, config: store.state, assets: await exportAssets() })], { type: 'application/json' }), 'table-project.json');
   },
@@ -178,8 +188,8 @@ panel = createPanel($('panel'), store, {
     setView('corner');
   },
 });
-onResource(() => { dirty.add('all'); }, (name, key) => { removeAsset(key); toast(`${name} could not be read, so it was not added.`); });
-onAssets(() => { dirty.add('all'); });
+onResource(() => { dirty.add('all'); ar.invalidate(); }, (name, key) => { removeAsset(key); toast(`${name} could not be read, so it was not added.`); });
+onAssets(() => { dirty.add('all'); ar.invalidate(); });
 loadAssets().catch(() => toast('Saved files are unavailable in this browser.'));
 addEventListener('dragover', (e) => e.preventDefault());
 addEventListener('drop', (e) => e.preventDefault());

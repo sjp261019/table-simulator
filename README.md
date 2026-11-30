@@ -13,15 +13,18 @@ npm run dev
 
 - **Dimensions**: the table's outside size and base are locked; inside depth, border and glass are in the Table tab. Defaults, including the fixed train and track sizes, are in `DEFAULTS` in `src/config.js` (all mm).
 - **Table**: modelled on CO2786 (36 × 36 × 18 in). Leg, slat, rail and shelf sizes were measured from the product photo.
-- **Photos and models**: use the Files tab.
-  - Finish and ground photos become textures.
-  - GLB models are stretched to the entered dimensions. Draco-compressed files are not supported; plain and Meshopt files are.
-  - Reference photos can be laid over the 3D view to compare.
+- **Ground photo**: the AR & files tab takes one image to stretch over the layout.
 - Files and settings stay in the browser. "Save project" writes everything into one JSON file that "Open" restores.
 
 ## The train
 
 KATO N-scale E5 "Hayabusa", six cars: the basic set (two noses and the pantograph car) plus add-on set A 10-1970 (three middle cars). It is fixed; oval or circle is the only choice on the page. Body sizes are the full-size train at 1:160. R315 is KATO's stated minimum curve. Wheel, bogie, coupling-gap, shield and rail heights are estimates. The oval is R315 curves with one 124 mm straight a side; the circle is R315.
+
+## iPhone AR
+
+In Safari on an iPhone, "AR" (or "View in your room" in the AR & files tab) opens the camera with the table at real size and the train running, using Apple's AR Quick Look. Elsewhere the same section downloads `table.usdz` to AirDrop to an iPhone. Falling particles and lighting effects are not included.
+
+To reach a local copy from an iPhone on the same Wi-Fi, run `npm run phone` and open the Network address it prints. That makes the page visible to other devices on the network while it runs.
 
 ## Fit check
 

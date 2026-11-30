@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULTS, mergeConfig, toUnit, fromUnit } from '../src/config.js';
 import { buildPath, sdRoundedRect, innerBounds } from '../src/path.js';
+import { lapKeyframes } from '../src/arMotion.js';
 import { measureFit, fitChecks, consist } from '../src/fit.js';
 
 const make = (edit = () => {}) => { const c = structuredClone(DEFAULTS); edit(c); return c; };
@@ -106,4 +107,19 @@ test('saved data can change the track shape but nothing else about the train', (
 test('saved data cannot change the table dimensions or base', () => {
   const c = mergeConfig({ table: { leg: 90, apron: 10, rail: 10, slats: 5, slatFill: 0.3, shelfHeight: 0, shelf: 0, length: 1000, width: 1, height: 1, top: 1, cavity: 100 } });
   assert.deepEqual(c.table, { ...DEFAULTS.table, cavity: 100 });
+});
+
+test('the AR lap closes on itself, turns smoothly and keeps real speed', () => {
+  for (const shape of ['oval', 'circle']) {
+    const c = make((c) => { c.track.shape = shape; }), p = buildPath(c);
+    const lap = lapKeyframes(c, p, 123, 7);
+    near(lap.duration, p.length / c.run.speed, 1e-9);
+    assert.equal(lap.cars.length, 6);
+    for (const { positions, quaternions } of lap.cars) {
+      const n = positions.length;
+      near(Math.hypot(positions[0] - positions[n - 3], positions[2] - positions[n - 1]), 0, 1e-6);
+      for (let i = 4; i < quaternions.length; i += 4)
+        assert.ok(quaternions[i + 1] * quaternions[i - 3] + quaternions[i + 3] * quaternions[i - 1] > 0.99);
+    }
+  }
 });
