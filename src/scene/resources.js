@@ -109,7 +109,34 @@ const GROUNDS = {
   desert: ['#c39a68', ['#ab8150', '#d8b585', '#9d7247', '#e2c69a'], 12000, 3],
   snow: ['#eaeff2', ['#d8e2e8', '#ffffff', '#cfdae2'], 7000, 5],
   gravel: ['#8a8780', ['#6f6c66', '#a5a29a', '#5b5953', '#b9b5ac'], 16000, 4],
+  autumn: ['#8a6b35', ['#a8742f', '#6f5a2c', '#b5883f', '#7a4a22', '#927c3f'], 15000, 4],
+  moss: ['#3f5f34', ['#2f4d29', '#55783f', '#688a45', '#283f24'], 15000, 5],
+  sand: ['#dcc79a', ['#cbb282', '#ead9b3', '#c2a875'], 12000, 2],
   felt: ['#23483a', ['#1f4134', '#295242'], 14000, 2],
 };
 export const groundTexture = (kind) => once('g:' + kind, () => speckle(...(GROUNDS[kind] ?? GROUNDS.grass)));
+/** Room floor, tiled once per metre or so. */
+export const roomFloorTexture = (kind) => once('room:' + kind, () => kind === 'planks'
+  ? canvasTexture(1024, 1024, (g, w, h) => {
+    const r = rng(21), n = 8;
+    for (let i = 0; i < n; i++) {
+      const cut = r() * w;
+      for (const [x, len] of [[cut - w, w], [cut, w]]) {
+        const k = 130 + r() * 34;
+        g.fillStyle = `rgb(${k + 34},${k},${k - 42})`;
+        g.fillRect(x, (i * h) / n, len, h / n);
+        for (let j = 0; j < 60; j++) {
+          g.fillStyle = `rgba(70,40,15,${0.03 + r() * 0.08})`;
+          g.fillRect(x + r() * len, ((i + r()) * h) / n, 60 + r() * 240, 1.5);
+        }
+        g.fillStyle = 'rgba(30,18,8,.6)';
+        g.fillRect(x, (i * h) / n, 2, h / n);
+      }
+      g.fillStyle = 'rgba(30,18,8,.6)';
+      g.fillRect(0, (i * h) / n, w, 2);
+    }
+  })
+  : kind === 'carpet' ? speckle('#8f8a84', ['#817c76', '#9d9891', '#8a8378'], 30000, 3)
+    : speckle('#a3a3a0', ['#989895', '#adadaa', '#9f9c97'], 9000, 8));
+
 export const ballastTexture = () => once('ballast', () => speckle('#7d7770', ['#5f5a54', '#9a948c', '#4d4944', '#aaa49b'], 14000, 6));

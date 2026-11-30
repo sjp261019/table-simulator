@@ -1,13 +1,17 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { roomFloorTexture } from './resources.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 
 const LIGHT = {
-  day:     { sun: 2.6, color: '#fff4e2', env: 0.55, pos: [7, 13, 6],  exposure: 1.0,  dim: 1 },
-  evening: { sun: 1.5, color: '#ffb071', env: 0.22, pos: [12, 6, 5],  exposure: 1.0,  dim: 0.55 },
-  night:   { sun: 0.18, color: '#9fb6e8', env: 0.05, pos: [-6, 12, 4], exposure: 1.1, dim: 0.13 },
+  day:      { sun: 2.6, color: '#fff4e2', env: 0.55, pos: [7, 13, 6],  dim: 1 },
+  morning:  { sun: 2.2, color: '#ffd9a8', env: 0.42, pos: [-11, 7, 6], dim: 0.9 },
+  overcast: { sun: 0.7, color: '#eef3f8', env: 0.8,  pos: [3, 14, 4],  dim: 0.85 },
+  evening:  { sun: 1.5, color: '#ffb071', env: 0.22, pos: [12, 6, 5],  dim: 0.55 },
+  night:    { sun: 0.18, color: '#9fb6e8', env: 0.05, pos: [-6, 12, 4], dim: 0.13 },
 };
+const UP = new THREE.Vector3(0, 1, 0);
 export const MM = 0.01; // the model is in mm; the world is in decimetres
 
 export function createStage(host) {
@@ -47,6 +51,11 @@ export function createStage(host) {
   floor.receiveShadow = true;
   scene.add(floor);
 
+  const rug = new THREE.Mesh(new THREE.BoxGeometry(1, 0.08, 1), new THREE.MeshStandardMaterial({ roughness: 1, bumpMap: roomFloorTexture('carpet'), bumpScale: 2 }));
+  rug.position.y = -0.03; // the table's legs sink a little into the pile
+  rug.receiveShadow = true;
+  scene.add(rug);
+
   const root = new THREE.Group();
   root.scale.setScalar(MM);
   scene.add(root);
@@ -55,15 +64,22 @@ export function createStage(host) {
     const l = LIGHT[cfg.scene.light] ?? LIGHT.day;
     const size = Math.max(cfg.table.length, cfg.table.width, cfg.table.height) * MM;
     sun.intensity = l.sun; sun.color.set(l.color);
-    sun.position.set(...l.pos).normalize().multiplyScalar(size * 2.2);
+    sun.position.set(...l.pos).applyAxisAngle(UP, THREE.MathUtils.degToRad(cfg.scene.sunAngle)).normalize().multiplyScalar(size * 2.2);
     Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 0.1, far: size * 5 });
     sun.shadow.camera.updateProjectionMatrix();
     scene.environmentIntensity = l.env;
-    renderer.toneMappingExposure = l.exposure;
+    renderer.toneMappingExposure = cfg.scene.brightness;
     const bg = new THREE.Color(cfg.scene.room).multiplyScalar(l.dim);
     scene.background = bg;
     scene.fog = new THREE.Fog(bg, size * 5, size * 13);
-    floor.material.color.set(cfg.scene.room).multiplyScalar(0.72);
+    const kind = ['planks', 'concrete', 'carpet'].includes(cfg.scene.floor) ? cfg.scene.floor : null;
+    const map = kind ? roomFloorTexture(kind) : null;
+    if (map) map.repeat.setScalar(kind === 'planks' ? 25 : 60);
+    if (floor.material.map !== map) { floor.material.map = map; floor.material.needsUpdate = true; }
+    if (map) floor.material.color.set('#ffffff'); else floor.material.color.set(cfg.scene.room).multiplyScalar(0.72);
+    rug.visible = cfg.scene.rug;
+    rug.material.color.set(cfg.scene.rugColor);
+    rug.scale.set((cfg.table.length + 900) * MM, 1, (cfg.table.width + 700) * MM);
   }
 
   // Eased moves between preset views

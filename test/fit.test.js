@@ -87,9 +87,9 @@ test('six-car train: two noses facing outward, gaps between cars only', () => {
 });
 
 test('merge drops junk and keeps real values', () => {
-  const c = mergeConfig({ units: 'in', table: { length: 900, width: 'x', nope: 1 }, track: { shape: 'figure8' }, train: { scale: 'ZZ', gauge: NaN } });
-  assert.equal(c.table.length, 900);
-  assert.equal(c.table.width, DEFAULTS.table.width);
+  const c = mergeConfig({ units: 'in', table: { cavity: 90, glass: 'x', nope: 1 }, track: { shape: 'figure8' }, train: { scale: 'ZZ', gauge: NaN } });
+  assert.equal(c.table.cavity, 90);
+  assert.equal(c.table.glass, DEFAULTS.table.glass);
   assert.equal(c.table.nope, undefined);
   assert.equal(c.track.shape, 'oval');
 });
@@ -103,7 +103,7 @@ test('saved data can change the track shape but nothing else about the train', (
   assert.deepEqual(c.run, { ...DEFAULTS.run, playing: false });
 });
 
-test('saved data cannot change the fixed table base', () => {
-  const c = mergeConfig({ table: { leg: 90, apron: 10, rail: 10, slats: 5, slatFill: 0.3, shelfHeight: 0, shelf: 0, length: 1000 } });
-  assert.deepEqual(c.table, { ...DEFAULTS.table, length: 1000 });
+test('saved data cannot change the table dimensions or base', () => {
+  const c = mergeConfig({ table: { leg: 90, apron: 10, rail: 10, slats: 5, slatFill: 0.3, shelfHeight: 0, shelf: 0, length: 1000, width: 1, height: 1, top: 1, cavity: 100 } });
+  assert.deepEqual(c.table, { ...DEFAULTS.table, cavity: 100 });
 });

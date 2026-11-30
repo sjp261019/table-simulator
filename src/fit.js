@@ -73,11 +73,11 @@ export function fitChecks(config, path, fmt) {
     row('headroom', 'Headroom under glass', fmt(m.headroom), m.headroom < 0 ? 'bad' : m.headroom < 8 ? 'warn' : 'ok',
       m.headroom < 0 ? 'The train hits the glass. Deepen the cavity.' : m.headroom < 8 ? 'Under 8 mm to spare.' : ''),
     row('wall', 'Clearance to side wall', fmt(m.wall), m.wall < 0 ? 'bad' : m.wall < 5 ? 'warn' : 'ok',
-      m.wall < 0 ? 'The train or track hits the wall. Make the table larger.' : m.wall < 5 ? 'Under 5 mm to spare.' : ''),
+      m.wall < 0 ? 'The train or track hits the wall. Reduce the border width.' : m.wall < 5 ? 'Under 5 mm to spare.' : ''),
     row('radius', 'Tightest curve radius', fmt(m.radius), m.radius < m.minRadius * 0.8 ? 'bad' : m.radius < m.minRadius * 0.995 ? 'warn' : 'ok',
       m.radius < m.minRadius * 0.995 ? `Below this train’s ${fmt(m.minRadius)} minimum.` : ''),
     row('train', 'Train length', `${fmt(m.trainLength)} of ${fmt(m.trackLength)}`, m.trainLength > m.maxTrain ? 'bad' : m.trainLength > m.maxTrain * 0.8 ? 'warn' : 'ok',
-      m.trainLength > m.maxTrain ? 'The train collides with itself. Make the table larger.' : ''),
+      m.trainLength > m.maxTrain ? 'The train is too long for this track.' : ''),
     row('hidden', 'Box hidden by apron', `${fmt(m.hidden)} spare`, m.hidden < 0 ? 'bad' : 'ok',
       m.hidden < 0 ? 'The layout hangs below the rail. Reduce inside depth.' : ''),
   ];
