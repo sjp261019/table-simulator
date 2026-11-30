@@ -26,7 +26,7 @@ function bogie(train, M, spin) {
 export function buildTrain(group, config) {
   const { train, track, table, scene } = config;
   const railY = floorY(table) + railTop(track);
-  const glow = { day: 0.04, evening: 0.7, night: 1.5 }[scene.light] ?? 0;
+  const glow = { day: 0.04, morning: 0.1, overcast: 0.15, evening: 0.7, night: 1.5 }[scene.light] ?? 0;
   const M = {
     dark: std('#1b1d1f', 0.6, 0.3), steel: std('#a59f94', 0.25, 0.9), red: std('#d3261f', 0.4),
     yellow: std('#e6b800', 0.5), shield: std('#9ba1a3', 0.45, 0.2),
