@@ -122,12 +122,12 @@ const setView = (name) => {
   }
   for (const k in viewButtons) viewButtons[k].setAttribute('aria-pressed', k === name);
 };
-for (const [k, l] of Object.entries({ corner: 'Corner', seated: 'Seated', top: 'Top', front: 'Side', end: 'End', track: 'Close', ride: 'Ride' })) {
+for (const [k, l] of Object.entries({ corner: 'Corner', top: 'Top', front: 'Side', ride: 'Ride' })) {
   viewButtons[k] = el('button', { type: 'button', onclick: () => setView(k) }, l);
   $('views').append(viewButtons[k]);
 }
-const dimsBtn = el('button', { type: 'button', class: 'sep', onclick: () => store.set('view.dims', !store.state.view.dims) }, 'Dimensions');
-$('views').append(dimsBtn);
+const dims = el('input', { type: 'checkbox', class: 'switch', onchange: () => store.set('view.dims', dims.checked) });
+$('dims').append('Dimensions', dims);
 // Presets are a starting point; once the user orbits, none is active.
 stage?.controls.addEventListener('start', () => { for (const k in viewButtons) viewButtons[k].setAttribute('aria-pressed', false); });
 
@@ -140,7 +140,7 @@ function syncTransport() {
   const { run, view } = store.state;
   play.textContent = run.playing ? 'Pause' : 'Run';
   for (const [k, b] of shapes) b.setAttribute('aria-pressed', store.state.track.shape === k);
-  dimsBtn.setAttribute('aria-pressed', view.dims);
+  dims.checked = view.dims;
   lift.value = run.lift;
   lift.style.setProperty('--fill', `${run.lift * 100}%`);
 }

@@ -6,6 +6,12 @@ const tint = (path, label) => ({ type: 'color', path, label });
 
 export const spec = {
   Table: [
+    // 770 mm is the smallest side the fixed train's circle fits in.
+    ['Outside', [
+      len('table.length', 'Length', 770, 2400), len('table.width', 'Width', 770, 2400), len('table.height', 'Height', 340, 1100),
+      len('table.top', 'Top thickness', 12, 80),
+      { type: 'note', text: 'The semi-oval follows the longer side and uses as much of the set’s straight track as fits. That side must be about 33 in (84 cm) or more.' },
+    ]],
     ['Inside and glass', [
       len('table.cavity', 'Inside depth', 10, 400), len('table.border', 'Border width', 50.8, 120),
       len('table.glass', 'Glass thickness', 3, 20), tint('table.glassTint', 'Glass tint'),

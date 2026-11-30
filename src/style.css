@@ -19,20 +19,24 @@ label:has(.sr:focus-visible) { outline: 2px solid var(--green); outline-offset: 
 .nogl { position: absolute; inset: 0; margin: auto; width: min(26rem, 80%); height: max-content; }
 .dim-label { background: var(--red); color: #fff; font-weight: 600; font-size: 13px; padding: 1px 7px; border-radius: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-#views, #transport, #fit { position: absolute; z-index: 3; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
-#views { top: 14px; left: 14px; display: flex; padding: 3px; max-width: calc(100% - 28px); overflow-x: auto; }
+#views, #dims, #transport, #fit { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+#top { position: absolute; z-index: 3; inset: 14px 14px auto; display: flex; flex-wrap: wrap; gap: 10px; pointer-events: none; }
+#top > * { pointer-events: auto; }
+#views { display: flex; padding: 3px; max-width: 100%; overflow-x: auto; }
+#dims { display: flex; align-items: center; gap: 10px; padding: 5px 10px 5px 12px; font-weight: 500; cursor: pointer; }
 #views button, #transport button { border: 0; background: none; padding: 6px 11px; border-radius: 5px; font-weight: 500; white-space: nowrap; }
 #views button:hover, #transport button:hover { background: var(--panel); }
 #views button[aria-pressed=true], #transport button[aria-pressed=true] { background: var(--green); color: #fff; }
-#views .sep { margin-left: 8px; }
-#transport { bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; max-width: calc(100% - 28px); white-space: nowrap; }
+#transport { position: absolute; z-index: 3; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; max-width: calc(100% - 28px); white-space: nowrap; }
 #transport .play { background: var(--green); color: #fff; min-width: 68px; }
 #transport .play:hover { background: #0e4736; }
 #transport input { width: 110px; }
 #transport .shapes { display: flex; gap: 2px; padding-left: 10px; border-left: 1px solid var(--line); }
 #transport .lift { padding-left: 10px; border-left: 1px solid var(--line); }
 
-#fit { top: 66px; left: 14px; width: 262px; overflow: hidden; }
+/* Forces the fit panel onto its own line under the view buttons */
+#top::after { content: ''; order: 1; flex-basis: 100%; height: 0; margin-top: -10px; }
+#fit { order: 2; width: 262px; overflow: hidden; }
 .fit-head { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none; padding: 9px 13px; text-align: left; font: 600 17px/1.2 'Barlow Condensed', sans-serif; }
 .fit-head::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--green); }
 [data-status=warn] .fit-head::before { background: #e09a1c; }
@@ -102,7 +106,10 @@ footer button:hover, .btn:hover { border-color: var(--green); }
   #panel { border-left: 0; border-top: 1px solid var(--line); }
   #transport { left: 14px; right: 14px; transform: none; overflow-x: auto; justify-content: flex-start; }
   #transport input { min-width: 80px; }
-  #fit.open { max-height: calc(100% - 130px); overflow-y: auto; }
+  #top { gap: 8px; align-items: flex-start; }
+  #top::after { display: none; }
+  #fit { width: auto; }
+  #fit.open { width: 100%; max-height: 30dvh; overflow-y: auto; }
 }
 @media (max-width: 400px) { #views button { padding: 6px 8px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

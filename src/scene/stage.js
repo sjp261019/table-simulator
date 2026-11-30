@@ -89,10 +89,9 @@ export function createStage(host) {
     const s = Math.max(L, W * 1.25) * MM, top = H * MM, target = new THREE.Vector3(0, top - cavity * MM * 0.6, 0);
     const fit = Math.max(1, 1.5 / camera.aspect);
     const dir = {
-      corner: [0.9, 0.8, 1.3], top: [0, 1.75, 0.001], front: [0, 0.16, 1.9], end: [1.9, 0.16, 0],
-      seated: [0.17, 0.86, 1.15], track: [0.3, 0.3, 0.56],
+      corner: [0.9, 0.8, 1.3], top: [0, 1.75, 0.001], front: [0, 0.16, 1.9],
     }[name] ?? [0.85, 0.95, 1.25];
-    const to = new THREE.Vector3(...dir).multiplyScalar(s * (name === 'track' ? 1 : fit)).add(target);
+    const to = new THREE.Vector3(...dir).multiplyScalar(s * fit).add(target);
     if (name === 'corner') target.y -= top * 0.2;
     if (instant) { camera.position.copy(to); controls.target.copy(target); controls.update(); return; }
     move = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: to, t1: target };

@@ -13,9 +13,11 @@ export const DEFAULTS = {
     glass: 9.5, glassTint: '#e6f3ee', glassQuality: 'real',
     wood: '#735235', woodTile: 500, finish: 0.35,
   },
-  // KATO N Unitrack: R315 curves (20-120) with one 124 mm straight a side. Real pieces, so never resized.
+  // Track in KATO's M1-type starter set: eight R315-45 curves and straights of 4 x 248, 2 x 124 (one a
+  // rerailer) and 2 x 62 mm (one the feeder). Those make two equal sides of any multiple of 62 up to 682,
+  // feeder included. endGap is kept between the track's middle and the wall at the ends of the semi-oval.
   // The rail height above the layout is approximate.
-  track: { shape: 'oval', radius: 315, straight: 124, roadbed: 25, railHeight: 7, railColor: '#c9c4b6', sleeperColor: '#4b4641' },
+  track: { shape: 'oval', radius: 315, straightUnit: 62, straightMax: 682, endGap: 24, roadbed: 25, railHeight: 7, railColor: '#c9c4b6', sleeperColor: '#4b4641' },
   // KATO E5 Shinkansen "Hayabusa": basic set (two noses, pantograph car) plus add-on set A 10-1970
   // (three middle cars). Body sizes are the full-size train at 1:160; R315 is KATO's stated minimum.
   // Wheels, bogies, coupling gap and shield height are estimated from photos and typical stock.
@@ -39,10 +41,10 @@ export const DEFAULTS = {
 
 /**
  * Keys a user can change in the limited sections. The train is fixed apart from the track shape,
- * and so are the table's outside dimensions and base (legs, slats, rail and shelf). Sections not listed are fully editable.
+ * and so is the table's base (legs, slats, rail and shelf). Sections not listed are fully editable.
  */
 const EDITABLE = {
-  table: ['border', 'cavity', 'glass', 'glassTint', 'glassQuality', 'wood', 'woodTile', 'finish'],
+  table: ['length', 'width', 'height', 'top', 'border', 'cavity', 'glass', 'glassTint', 'glassQuality', 'wood', 'woodTile', 'finish'],
   train: [],
   track: ['shape'],
   run: ['playing', 'lift'],
