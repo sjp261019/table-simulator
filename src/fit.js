@@ -1,4 +1,4 @@
-import { innerBounds, sdRoundedRect, pose } from './path.js';
+import { innerBounds, sdRoundedRect, pose, trackSize } from './path.js';
 
 /** Height of the rail head above the layout floor. */
 export const railTop = (track) => track.railHeight;
@@ -60,6 +60,7 @@ export function measureFit(config, path) {
     minRadius: train.minRadius,
     trainLength: length,
     trackLength: path.length,
+    straight: trackSize(config).straight,
     maxTrain: path.length - train.gap,
     // Spare height between the layout's underside and the bottom of the apron rail.
     hidden: table.top + table.apron + table.rail - table.glass - table.cavity - table.floor,
@@ -73,11 +74,12 @@ export function fitChecks(config, path, fmt) {
     row('headroom', 'Headroom under glass', fmt(m.headroom), m.headroom < 0 ? 'bad' : m.headroom < 8 ? 'warn' : 'ok',
       m.headroom < 0 ? 'The train hits the glass. Deepen the cavity.' : m.headroom < 8 ? 'Under 8 mm to spare.' : ''),
     row('wall', 'Clearance to side wall', fmt(m.wall), m.wall < 0 ? 'bad' : m.wall < 5 ? 'warn' : 'ok',
-      m.wall < 0 ? 'The train or track hits the wall. Reduce the border width.' : m.wall < 5 ? 'Under 5 mm to spare.' : ''),
+      m.wall < 0 ? 'The train or track hits the wall. Make the table larger or the border narrower.' : m.wall < 5 ? 'Under 5 mm to spare.' : ''),
     row('radius', 'Tightest curve radius', fmt(m.radius), m.radius < m.minRadius * 0.8 ? 'bad' : m.radius < m.minRadius * 0.995 ? 'warn' : 'ok',
       m.radius < m.minRadius * 0.995 ? `Below this train’s ${fmt(m.minRadius)} minimum.` : ''),
     row('train', 'Train length', `${fmt(m.trainLength)} of ${fmt(m.trackLength)}`, m.trainLength > m.maxTrain ? 'bad' : m.trainLength > m.maxTrain * 0.8 ? 'warn' : 'ok',
       m.trainLength > m.maxTrain ? 'The train is too long for this track.' : ''),
+    ...(m.straight ? [row('straight', 'Straight track per side', fmt(m.straight), 'ok', '')] : []),
     row('hidden', 'Box hidden by apron', `${fmt(m.hidden)} spare`, m.hidden < 0 ? 'bad' : 'ok',
       m.hidden < 0 ? 'The layout hangs below the rail. Reduce inside depth.' : ''),
   ];

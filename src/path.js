@@ -26,11 +26,20 @@ function rawPoints(r, straight) {
   return pts;
 }
 
-export const trackSize = ({ track }) => ({ r: track.radius, straight: track.shape === 'circle' ? 0 : track.straight });
+/** Curve radius, and the longest straight per side that the set's pieces make and the table's longer side holds. */
+export function trackSize({ track, table }) {
+  if (track.shape === 'circle') return { r: track.radius, straight: 0 };
+  const { hx, hz } = innerBounds(table);
+  const room = 2 * (Math.max(hx, hz) - track.endGap - track.radius);
+  const units = Math.floor(Math.min(room, track.straightMax) / track.straightUnit + 1e-9);
+  return { r: track.radius, straight: Math.max(1, units) * track.straightUnit };
+}
 
 export function buildPath(config) {
   const { r, straight } = trackSize(config);
-  const raw = rawPoints(r, straight);
+  // The straights follow the table's longer side. Turning (not mirroring) keeps the train's direction.
+  const turn = config.table.width > config.table.length;
+  const raw = rawPoints(r, straight).map(([x, z]) => (turn ? [-z, x] : [x, z]));
 
   const cum = [0];
   for (let i = 1; i <= raw.length; i++) {

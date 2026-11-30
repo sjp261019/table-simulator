@@ -11,14 +11,14 @@ npm run dev
 
 ## Adding a real table and train
 
-- **Dimensions**: the table's outside size and base are locked; inside depth, border and glass are in the Table tab. Defaults, including the fixed train and track sizes, are in `DEFAULTS` in `src/config.js` (all mm).
+- **Dimensions**: set the table's outside size, inside depth, border and glass in the Table tab; its base is fixed. Defaults, including the fixed train and track sizes, are in `DEFAULTS` in `src/config.js` (all mm).
 - **Table**: modelled on CO2786 (36 × 36 × 18 in). Leg, slat, rail and shelf sizes were measured from the product photo.
 - **Ground photo**: the AR & files tab takes one image to stretch over the layout.
 - Files and settings stay in the browser. "Save project" writes everything into one JSON file that "Open" restores.
 
 ## The train
 
-KATO N-scale E5 "Hayabusa", six cars: the basic set (two noses and the pantograph car) plus add-on set A 10-1970 (three middle cars). It is fixed; oval or circle is the only choice on the page. Body sizes are the full-size train at 1:160. R315 is KATO's stated minimum curve. Wheel, bogie, coupling-gap, shield and rail heights are estimates. The oval is R315 curves with one 124 mm straight a side; the circle is R315.
+KATO N-scale E5 "Hayabusa", six cars: the basic set (two noses and the pantograph car) plus add-on set A 10-1970 (three middle cars). It is fixed; oval or circle is the only choice on the page. Body sizes are the full-size train at 1:160. R315 is KATO's stated minimum curve. Wheel, bogie, coupling-gap, shield and rail heights are estimates. Both shapes use R315 curves. The semi-oval follows the table's longer side and uses as much of the M1-type starter set's straight track as fits, up to 682 mm a side.
 
 ## iPhone AR
 
