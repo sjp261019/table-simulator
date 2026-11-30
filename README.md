@@ -11,7 +11,7 @@ npm run dev
 
 ## Adding a real table and train
 
-- **Dimensions**: type the table's in the Table tab. Defaults, including the fixed train and track sizes, are in `DEFAULTS` in `src/config.js` (all mm).
+- **Dimensions**: the table's outside size and base are locked; inside depth, border and glass are in the Table tab. Defaults, including the fixed train and track sizes, are in `DEFAULTS` in `src/config.js` (all mm).
 - **Table**: modelled on CO2786 (36 × 36 × 18 in). Leg, slat, rail and shelf sizes were measured from the product photo.
 - **Photos and models**: use the Files tab.
   - Finish and ground photos become textures.

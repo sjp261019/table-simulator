@@ -25,17 +25,24 @@ export const DEFAULTS = {
     noseLength: 165.6, carLength: 156.25, width: 20.9, height: 22.8, shieldHeight: 28.1,
     bogieBase: 109.4, wheelbase: 15.6, wheel: 5.4,
   },
-  scene: { light: 'day', ground: 'grass', trees: 60, houses: 6, pond: true, led: true, seed: 7, room: '#cfd3cf' },
+  scene: {
+    light: 'day', sunAngle: 0, brightness: 1, room: '#cfd3cf', floor: 'plain', rug: false, rugColor: '#7d8a84',
+    led: true, ledColor: '#ffdfae', ledPower: 1,
+    ground: 'grass', hills: 0, pond: true, falling: 'none',
+    trees: 60, treeType: 'mixed', foliage: 'auto', treeSize: 1,
+    houses: 6, buildings: 'village',
+    station: true, catenary: false, people: 0, lamps: 0, seed: 7,
+  },
   run: { playing: true, speed: 220, lift: 0 },
   view: { dims: false, refOpacity: 0.5 },
 };
 
 /**
  * Keys a user can change in the limited sections. The train is fixed apart from the track shape,
- * and so is the table's base (legs, slats, rail and shelf). Sections not listed are fully editable.
+ * and so are the table's outside dimensions and base (legs, slats, rail and shelf). Sections not listed are fully editable.
  */
 const EDITABLE = {
-  table: ['length', 'width', 'height', 'top', 'border', 'cavity', 'glass', 'glassTint', 'glassQuality', 'wood', 'woodTile', 'finish'],
+  table: ['border', 'cavity', 'glass', 'glassTint', 'glassQuality', 'wood', 'woodTile', 'finish'],
   train: [],
   track: ['shape'],
   run: ['playing', 'lift'],

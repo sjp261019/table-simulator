@@ -63,7 +63,7 @@ try { stage = createStage($('viewport')); } catch {
 }
 
 const groups = {};
-let path = buildPath(store.state), glass = null, train = null, distance = 0, ride = false;
+let path = buildPath(store.state), glass = null, train = null, scenery = null, distance = 0, ride = false;
 if (stage) for (const k of ['table', 'track', 'train', 'scenery', 'dims']) { groups[k] = new THREE.Group(); stage.root.add(groups[k]); }
 
 const NEEDS = {
@@ -84,7 +84,7 @@ function rebuild() {
   for (const k of todo) if (k !== 'dims') clear(groups[k]);
   if (todo.has('table')) glass = buildTable(groups.table, c);
   if (todo.has('track')) buildTrack(groups.track, c, path);
-  if (todo.has('scenery')) buildScenery(groups.scenery, c, path);
+  if (todo.has('scenery')) scenery = buildScenery(groups.scenery, c, path);
   if (todo.has('train')) train = buildTrain(groups.train, c);
   if (todo.has('dims')) buildDims(groups.dims, c);
   if (todo.has('table') || todo.has('scenery')) stage.applyLight(c);
@@ -211,6 +211,7 @@ if (stage) {
     const ds = velocity * dt;
     distance = (((distance + ds) % path.length) + path.length) % path.length;
     train.update(path, distance, ds);
+    scenery.update(dt);
     lifted += (run.lift - lifted) * Math.min(1, dt * 8);
     glass.position.y = table.height - table.glass + lifted * Math.max(250, table.height * 0.6);
 
