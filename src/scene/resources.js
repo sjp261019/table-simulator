@@ -1,14 +1,10 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { asset } from '../assets.js';
 import { rng } from './util.js';
 
-const textures = new Map(), models = new Map();
+const textures = new Map();
 let notify = () => {}, fail = () => {};
 export const onResource = (ready, error) => { notify = ready; fail = error; };
-
-const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 /** Texture from an uploaded image, or null while absent/loading. */
 export function userTexture(key) {
@@ -28,39 +24,6 @@ export function userTexture(key) {
     notify(key);
   }, undefined, () => fail(a.name, key));
   return null;
-}
-
-/** A fresh copy of an uploaded model stretched to size, sitting on y = 0; null while absent/loading. */
-export function userModel(key, size) {
-  const a = asset(key);
-  const hit = models.get(key);
-  if (hit && hit.url !== a?.url) models.delete(key);
-  if (!a) return null;
-  let entry = models.get(key);
-  if (!entry) {
-    entry = { url: a.url, scene: null };
-    models.set(key, entry);
-    a.blob.arrayBuffer().then((b) => loader.parseAsync(b, '')).then((g) => {
-      if (models.get(key) !== entry) return;
-      entry.scene = g.scene;
-      notify(key);
-    }).catch(() => fail(a.name, key));
-  }
-  if (!entry.scene) return null;
-  const inner = entry.scene.clone(true);
-  inner.traverse((o) => { o.userData.shared = true; if (o.isMesh) o.castShadow = o.receiveShadow = true; });
-  const turned = new THREE.Group();
-  turned.add(inner);
-  const g = new THREE.Group();
-  g.add(turned);
-  g.updateMatrixWorld(true);
-  const b = new THREE.Box3().setFromObject(g);
-  const d = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
-  turned.position.set(-c.x, -b.min.y, -c.z);
-  g.scale.set(size[0] / (d.x || 1), size[1] / (d.y || 1), size[2] / (d.z || 1));
-  const out = new THREE.Group();
-  out.add(g);
-  return out;
 }
 
 export const canvasTexture = (w, h, draw) => {

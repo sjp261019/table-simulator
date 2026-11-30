@@ -20,12 +20,10 @@ const persist = async (fn) => {
 };
 
 export const SLOTS = {
-  tableModel: { label: 'Table 3D model', hint: 'GLB, stretched to your table dimensions', accept: '.glb', kind: 'model' },
-  wood: { label: 'Table wood or finish', hint: 'Straight-on photo of the surface', accept: 'image/*', kind: 'image' },
-  ground: { label: 'Layout ground', hint: 'Photo or printed mat, seen from above', accept: 'image/*', kind: 'image' },
+  ground: { label: 'Layout ground', hint: 'Photo or printed mat, seen from above' },
 };
 
-const known = (key) => key in SLOTS || key.startsWith('ref:');
+const known = (key) => Object.hasOwn(SLOTS, key);
 const items = new Map(); // key -> { blob, name, url }
 const listeners = new Set();
 export const onAssets = (fn) => listeners.add(fn);
@@ -37,7 +35,6 @@ const put = (key, blob, name) => {
 };
 
 export const asset = (key) => items.get(key);
-export const references = () => [...items].filter(([k]) => k.startsWith('ref:')).map(([key, v]) => ({ key, ...v }));
 
 export async function loadAssets() {
   const db = await open();

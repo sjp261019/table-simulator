@@ -100,8 +100,6 @@ export const cyl = (r1, r2, len, mat, axis = 'y', x = 0, y = 0, z = 0, seg = 24)
 
 export function clear(group) {
   group.traverse((o) => {
-    // Geometry and materials cloned from a user's model are shared with the cache.
-    if (o.userData.shared) return;
     o.geometry?.dispose();
     for (const m of [].concat(o.material ?? [])) m.dispose();
     if (o.isInstancedMesh) o.dispose();

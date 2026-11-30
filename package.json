@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "phone": "vite --host --port 5179",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test"

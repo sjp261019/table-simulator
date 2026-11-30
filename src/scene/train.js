@@ -60,6 +60,7 @@ export function buildTrain(group, config) {
 
   return {
     lead,
+    cars,
     /** Place the whole train with its nose at distance s. ds is this frame's travel, for wheels. */
     update(path, s, ds) {
       for (const { g, v, bogies } of cars) {

@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { innerBounds, borderWidth } from '../path.js';
 import { roundedRect, ring, slab, mesh, grain, rng } from './util.js';
-import { userTexture, userModel, woodGrain, groundTexture } from './resources.js';
+import { userTexture, woodGrain, groundTexture } from './resources.js';
 
 /** y of the layout floor the track sits on. */
 export const floorY = (t) => t.height - t.glass - t.cavity;
@@ -13,12 +13,11 @@ const RECESS = 3;   // rails and shelf sit back from the leg faces
 const SLAT_SET = 5; // slats sit back further
 
 function woodMaterial(t) {
-  const photo = userTexture('wood');
-  const map = (photo ?? woodGrain()).clone();
+  const map = woodGrain().clone();
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
   map.repeat.set(1 / t.woodTile, 1 / t.woodTile); // board UVs are in mm
   const m = new THREE.MeshPhysicalMaterial({
-    map, color: photo ? '#ffffff' : t.wood, vertexColors: true,
+    map, color: t.wood, vertexColors: true,
     roughness: 0.85 - t.finish * 0.6, clearcoat: t.finish * 0.5, clearcoatRoughness: 0.4,
   });
   m.addEventListener('dispose', () => map.dispose());
@@ -114,12 +113,8 @@ export function buildTable(group, config) {
   const inner = innerBounds(t), inn = [inner.hx, inner.hz, 0];
   const fy = floorY(t), bottom = fy - t.floor;
 
-  const custom = userModel('tableModel', [t.length, t.height, t.width]);
-  if (custom) group.add(custom);
-  else {
-    const b = buildBoards(t);
-    group.add(mesh(b.wood, wood), mesh(b.dark, new THREE.MeshStandardMaterial({ color: '#080503', roughness: 1 })));
-  }
+  const b = buildBoards(t);
+  group.add(mesh(b.wood, wood), mesh(b.dark, new THREE.MeshStandardMaterial({ color: '#080503', roughness: 1 })));
 
   // Layout floor
   const g = config.scene.ground;

@@ -16,7 +16,6 @@ label:has(.sr:focus-visible) { outline: 2px solid var(--green); outline-offset: 
 #viewport { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 #viewport canvas { position: absolute; inset: 0; display: block; touch-action: none; outline-offset: -3px; }
 #viewport .labels { position: absolute !important; inset: 0; pointer-events: none; }
-#overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 2; }
 .nogl { position: absolute; inset: 0; margin: auto; width: min(26rem, 80%); height: max-content; }
 .dim-label { background: var(--red); color: #fff; font-weight: 600; font-size: 13px; padding: 1px 7px; border-radius: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -89,13 +88,11 @@ input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 
 .sub { color: var(--soft); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
 .x { border: 0; background: none; width: 28px; height: 28px; border-radius: 50%; font-size: 18px; line-height: 1; }
 .x:hover { background: var(--line); }
-.refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-.ref { position: relative; aspect-ratio: 4 / 3; }
-.ref > button:first-child { width: 100%; height: 100%; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: none; }
-.ref [aria-pressed=true] { box-shadow: 0 0 0 2px var(--green); }
-.ref img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ref .x { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; background: var(--card); }
-.add { aspect-ratio: 4 / 3; display: grid; place-items: center; border: 1px dashed #93a29b; border-radius: 6px; cursor: pointer; background: var(--card); color: var(--soft); position: relative; }
+.ar-actions { display: flex; gap: 8px; }
+.ar-actions button { flex: 1; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 10px 12px; font-weight: 600; }
+.ar-actions .primary { background: var(--green); border-color: var(--green); color: #fff; }
+.ar-actions button:disabled { opacity: .6; cursor: progress; }
+#views .go { background: var(--green); color: #fff; margin-right: 8px; }
 footer { display: flex; gap: 6px; padding: 10px 16px; border-top: 1px solid var(--line); }
 footer button, .btn { flex: 1 1 auto; text-align: center; border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 6px 8px; position: relative; white-space: nowrap; }
 footer button:hover, .btn:hover { border-color: var(--green); }

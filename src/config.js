@@ -34,7 +34,7 @@ export const DEFAULTS = {
     station: true, catenary: false, people: 0, lamps: 0, seed: 7,
   },
   run: { playing: true, speed: 220, lift: 0 },
-  view: { dims: false, refOpacity: 0.5 },
+  view: { dims: false },
 };
 
 /**
